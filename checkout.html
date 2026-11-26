@@ -21,13 +21,13 @@
         </nav>
         <nav class="header-actions" aria-label="Покупателю">
           <a class="icon-link" href="auth.html" aria-label="Вход и регистрация" title="Вход и регистрация">
-            <svg class="icon" viewbox="0 0 24 24" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="8" r="4"></circle>
               <path d="M4 22v-3a8 8 0 0 1 16 0v3"></path>
             </svg>
           </a>
           <a class="icon-link" href="cart.html" aria-label="Корзина" title="Корзина">
-            <svg class="icon" viewbox="0 0 24 24" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 7h14l1 15H4L5 7Z"></path>
               <path d="M8 8V5a4 4 0 0 1 8 0v3"></path>
             </svg>
@@ -35,6 +35,7 @@
         </nav>
       </div>
     </header>
+
     <main id="main" class="container page content-page">
       <h1>Оформление заказа</h1>
       <form action="#order-preview" method="get" class="checkout-layout">
@@ -47,13 +48,17 @@
             </div>
             <div>
               <label class="visually-hidden" for="customer-phone">Телефон</label>
-              <input class="form-control" id="customer-phone" type="tel" placeholder="Телефон: +79991234567" autocomplete="tel" pattern="\+?[0-9]{10,15}" maxlength="16" title="Введите от 10 до 15 цифр без пробелов и скобок. В начале можно поставить +." required>
+              <input class="form-control" id="customer-phone" type="tel" placeholder="Телефон: +79991234567" autocomplete="tel" pattern="\+?[0-9]{10,15}" maxlength="16" title="Введите от 10 до 15 цифр без пробелов и скобок. В начале можно поставить +." required aria-describedby="customer-phone-help">
+              <div class="form-text" id="customer-phone-help">
+                Например, +79991234567 — без пробелов и скобок.
+              </div>
             </div>
             <div>
               <label class="visually-hidden" for="customer-email">Email</label>
               <input class="form-control" id="customer-email" type="email" placeholder="Email" autocomplete="email" required>
             </div>
           </div>
+
           <h2 class="section-gap" id="delivery-title">Доставка</h2>
           <fieldset class="delivery" aria-labelledby="delivery-title">
             <legend class="visually-hidden">Способ доставки</legend>
@@ -65,6 +70,7 @@
             </label>
           </fieldset>
         </section>
+
         <section aria-labelledby="order-title">
           <h2 id="order-title">Ваш заказ</h2>
           <div class="mini-product">
@@ -82,7 +88,10 @@
             <p>Консилер</p>
             <strong>419 ₽</strong>
           </div>
-          <div class="order-total">Товары:  4 999 ₽<p class="delivery-total">Доставка: <span class="courier-total">590 ₽</span>
+          <div class="order-total">
+            Товары: &nbsp;4 999 ₽
+            <p class="delivery-total">
+              Доставка: <span class="courier-total">590 ₽</span>
               <span class="pickup-total">290 ₽</span>
               <br>
               <strong>Итого с доставкой: <span class="courier-total">5 589 ₽</span>
@@ -91,7 +100,8 @@
             </p>
           </div>
           <button class="btn btn-selve w-100" type="submit">Подтвердить заказ</button>
-          <div class="demo-result" id="order-preview" role="status">Форма заполнена.<br>
+          <div class="demo-result alert" id="order-preview" role="status">
+            Форма заполнена.<br>
             <a href="catalog.html" class="text-link">Вернуться в каталог</a>
           </div>
         </section>
