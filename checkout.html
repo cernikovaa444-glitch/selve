@@ -19,6 +19,13 @@
           <a href="brands.html">Бренды</a>
           <a href="about.html">О магазине</a>
         </nav>
+        <a class="search-box d-lg-none" href="catalog.html#catalog-search" aria-label="Перейти к поиску в каталоге">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="6.5"></circle>
+            <path d="m15 15 6 6"></path>
+          </svg>
+          <span>Поиск товаров</span>
+        </a>
         <nav class="header-actions" aria-label="Покупателю">
           <a class="icon-link" href="auth.html" aria-label="Вход и регистрация" title="Вход и регистрация">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -39,6 +46,7 @@
     <main id="main" class="container page content-page">
       <h1>Оформление заказа</h1>
       <form action="#order-preview" method="get" class="checkout-layout">
+        <input type="hidden" name="qty" disabled>
         <section aria-labelledby="contact-title">
           <h2 id="contact-title">Контактные данные</h2>
           <div class="checkout-fields">
@@ -63,39 +71,39 @@
           <fieldset class="delivery" aria-labelledby="delivery-title">
             <legend class="visually-hidden">Способ доставки</legend>
             <label for="courier">
-              <input class="form-check-input" type="radio" name="delivery" id="courier" value="courier">Курьером<span>590 ₽</span>
+              <input class="form-check-input" type="radio" name="delivery" id="courier" value="courier" data-delivery-price="590">Курьером<span>590 ₽</span>
             </label>
             <label for="pickup">
-              <input class="form-check-input" type="radio" name="delivery" id="pickup" value="pickup" checked>Пункт выдачи<span>290 ₽</span>
+              <input class="form-check-input" type="radio" name="delivery" id="pickup" value="pickup" data-delivery-price="290" checked>Пункт выдачи<span>290 ₽</span>
             </label>
           </fieldset>
         </section>
 
         <section aria-labelledby="order-title">
           <h2 id="order-title">Ваш заказ</h2>
-          <div class="mini-product">
+          <div class="mini-product" data-unit-price="1990">
             <img class="photo" src="images/lipstick.jpg" alt="Губная помада" loading="lazy">
-            <p>Губная помада</p>
-            <strong>1 990 ₽</strong>
+            <p>Губная помада<span data-item-quantity hidden></span></p>
+            <strong data-line-total>1 990 ₽</strong>
           </div>
-          <div class="mini-product">
+          <div class="mini-product" data-unit-price="2590">
             <img class="photo" src="images/daily-care.jpg" alt="Питательный крем" loading="lazy">
-            <p>Питательный крем</p>
-            <strong>2 590 ₽</strong>
+            <p>Питательный крем<span data-item-quantity hidden></span></p>
+            <strong data-line-total>2 590 ₽</strong>
           </div>
-          <div class="mini-product">
+          <div class="mini-product" data-unit-price="419">
             <img class="photo" src="images/concealer.jpg" alt="Консилер" loading="lazy">
-            <p>Консилер</p>
-            <strong>419 ₽</strong>
+            <p>Консилер<span data-item-quantity hidden></span></p>
+            <strong data-line-total>419 ₽</strong>
           </div>
           <div class="order-total">
-            Товары: &nbsp;4 999 ₽
+            Товары: &nbsp;<span data-subtotal>4 999 ₽</span>
             <p class="delivery-total">
               Доставка: <span class="courier-total">590 ₽</span>
               <span class="pickup-total">290 ₽</span>
               <br>
-              <strong>Итого с доставкой: <span class="courier-total">5 589 ₽</span>
-                <span class="pickup-total">5 289 ₽</span>
+              <strong>Итого с доставкой: <span class="courier-total" data-delivery-total="courier">5 589 ₽</span>
+                <span class="pickup-total" data-delivery-total="pickup">5 289 ₽</span>
               </strong>
             </p>
           </div>
@@ -107,5 +115,6 @@
         </section>
       </form>
     </main>
+    <script src="js/cart.js" defer></script>
   </body>
 </html>

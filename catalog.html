@@ -55,6 +55,10 @@
       <div class="catalog-layout">
         <aside class="filters" aria-labelledby="filters-title">
           <h2 id="filters-title">Фильтры</h2>
+          <button class="btn btn-outline-selve w-100 d-md-none filters-toggle" type="button"
+                  aria-controls="filters" aria-expanded="false" hidden>
+            Фильтры
+          </button>
           <form id="filters" action="catalog.html" method="get">
             <fieldset>
               <legend>Категория</legend>
@@ -94,7 +98,7 @@
                 <label class="form-check-label" for="brand-3">Catrice</label>
               </div>
             </fieldset>
-            <fieldset>
+            <fieldset class="filter-price">
               <legend>Цена</legend>
               <div class="row g-2">
                 <div class="col">
@@ -239,5 +243,6 @@
         </section>
       </div>
     </main>
+    <script src="js/catalog.js" defer></script>
   </body>
 </html>

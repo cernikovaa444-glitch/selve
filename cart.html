@@ -53,50 +53,51 @@
       </nav>
       <h1>Корзина</h1>
       <div class="cart-content">
-        <article class="cart-row">
+        <article class="cart-row" data-unit-price="1990">
           <img class="photo" src="images/lipstick.jpg" alt="Губная помада" loading="lazy">
           <h2 class="cart-name">
             <a href="product-lipstick.html">Губная помада</a>
             <span>Макияж</span>
           </h2>
           <div class="quantity" aria-label="Количество товара">
-            <button type="button" disabled aria-label="Уменьшить количество недоступно в макете">−</button>
+            <button type="button" data-minus disabled aria-label="Уменьшить количество">−</button>
             <input type="text" value="1" readonly aria-label="Количество: 1">
-            <button type="button" disabled aria-label="Увеличить количество недоступно в макете">+</button>
+            <button type="button" data-plus disabled aria-label="Увеличить количество">+</button>
           </div>
           <strong class="price">1 990 ₽</strong>
         </article>
-        <article class="cart-row">
+        <article class="cart-row" data-unit-price="2590">
           <img class="photo" src="images/daily-care.jpg" alt="Питательный крем" loading="lazy">
           <h2 class="cart-name">
             <a href="product-daily-care.html">Питательный крем</a>
             <span>Daily Care</span>
           </h2>
           <div class="quantity" aria-label="Количество товара">
-            <button type="button" disabled aria-label="Уменьшить количество недоступно в макете">−</button>
+            <button type="button" data-minus disabled aria-label="Уменьшить количество">−</button>
             <input type="text" value="1" readonly aria-label="Количество: 1">
-            <button type="button" disabled aria-label="Увеличить количество недоступно в макете">+</button>
+            <button type="button" data-plus disabled aria-label="Увеличить количество">+</button>
           </div>
           <strong class="price">2 590 ₽</strong>
         </article>
-        <article class="cart-row">
+        <article class="cart-row" data-unit-price="419">
           <img class="photo" src="images/concealer.jpg" alt="Консилер" loading="lazy">
           <h2 class="cart-name">
             <a href="product-concealer.html">Консилер</a>
             <span>Natural Finish</span>
           </h2>
           <div class="quantity" aria-label="Количество товара">
-            <button type="button" disabled aria-label="Уменьшить количество недоступно в макете">−</button>
+            <button type="button" data-minus disabled aria-label="Уменьшить количество">−</button>
             <input type="text" value="1" readonly aria-label="Количество: 1">
-            <button type="button" disabled aria-label="Увеличить количество недоступно в макете">+</button>
+            <button type="button" data-plus disabled aria-label="Увеличить количество">+</button>
           </div>
           <strong class="price">419 ₽</strong>
         </article>
         <div class="cart-total">
-          <p>Итого:  4 999 ₽</p>
+          <p aria-live="polite">Итого:  <span data-subtotal>4 999 ₽</span></p>
           <a class="btn btn-selve" href="checkout.html">Оформить заказ</a>
         </div>
       </div>
     </main>
+    <script src="js/cart.js" defer></script>
   </body>
 </html>
